@@ -8,7 +8,7 @@ timestamp() {
 }
 
 make_output_dir() {
-    local dir="$OUTPUT_ROOT/RepoSync_$(timestamp)"
+    local dir="$OUTPUT_ROOT"
     mkdir -p "$dir"
     echo "$dir"
 }
@@ -34,7 +34,7 @@ run_rsync() {
     local outdir
     outdir=$(make_output_dir)
 
-    local csv="$outdir/$( [ "$dryrun" = true ] && echo "DryRun.csv" || echo "ExecutionLog.csv" )"
+    local csv="$outdir/$( [ "$dryrun" = true ] && echo "DryRun_$(timestamp).csv" || echo "ExecutionLog_$(timestamp).csv" )"
 
     echo "Running RepoSync (dryrun=$dryrun)"
     echo "Source: $SOURCE"
