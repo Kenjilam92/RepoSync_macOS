@@ -1,5 +1,5 @@
-#!/bin/bash
-SCRIPT_DIR="$(dirname "$0")"
-MAIN="$SCRIPT_DIR/../src/reposync.sh"
+#!/usr/bin/env bash
+set -euo pipefail
 
-bash "$MAIN" true
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+exec "$SCRIPT_DIR/compare.sh" "$@"
