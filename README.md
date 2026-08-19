@@ -5,11 +5,10 @@ chmod +x operation/dryrun.sh
 chmod +x operation/realrun.sh
 
 
-
 # RepoSync (macOS Edition)
 
-RepoSync is a macOS folder mirroring tool using `rsync`.  
-It replaces the Windows Robocopy version while keeping the same project structure.
+RepoSync is a macOS folder synchronization tool using `rsync`.  
+This version includes a library-based RealRun mode that preserves deleted files.
 
 ## Requirements
 - macOS 10.7+
@@ -33,8 +32,14 @@ Shows what would change without modifying files.
 
     ./operation/dryrun.sh
 
-### Real Run
-Performs actual sync (deletes files in target that are not in source).
+### Real Run (Library Mode)
+Instead of deleting files missing in source:
+
+- Moves them to `output/lib/<extension>/`
+- If identical file exists in lib → deletes from target
+- If different → moves with incrementing suffix
+
+Run:
 
     ./operation/realrun.sh
 
@@ -50,4 +55,5 @@ Edit `src/reposync.config`:
 Each run creates:
 
     RepoSync_YYYY-MM-DD_HH-MM-SS/
+        lib/
         DryRun.csv or ExecutionLog.csv
